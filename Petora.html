@@ -294,7 +294,7 @@ V.quiz=()=>{T.a??=[];const n=T.step||0;if(n>=Q.length)return results();const q=Q
 const INFO='Scotland|25–34 kg|hips, elbows, weight;Canada|25–36 kg|hips, obesity;Germany|22–40 kg|hips, spine;England|9–11 kg|ears, weight;Germany|35–60 kg|joints, heart;Germany|27–45 kg|heart;Siberia|16–27 kg|eyes, heat stress;Europe|1.4–3.5 kg|teeth, kneecaps;China (Tibetan roots)|4–7 kg|breathing, eyes;Germany|7–15 kg|back discs;Germany|45–90 kg|bloat, heart;India|15–30 kg|ticks, skin'.split(';').map(s=>s.split('|'));
 const lvl=['','Low','Moderate','High'],
 facts=d=>`Size: ${{S:'Small',M:'Medium',L:'Large'}[d.sz]}<br>Temperament: ${d.note}<br>Energy and exercise: ${lvl[d.e]}<br>Grooming: ${lvl[d.g]}<br>Life span: ${d.life}<br>Home: ${d.sz=='L'?'best with more space':'can suit apartments'}<br>Children and pets: needs supervision and socialising<br>About ₹${d.cost} a month (estimate)`,
-bcard=(d,i,why='')=>card(`${breedImg(d.n)}<h2>${d.n}</h2>${why}${more('Details',facts(d))}${l('View breed','breed-'+i,'s')}${b(S.fav.includes(i)?'Saved':'Save',`S.fav.includes(${i})?S.fav.splice(S.fav.indexOf(${i}),1):S.fav.push(${i});save();draw()`,'s')}${b('Compare',`S.cmp=[...new Set([...S.cmp,${i}])].slice(-3);done('Added to compare','compare')`,'s')}`);
+bcard=(d,i,why='')=>card(`${breedImg(d.n)}<h2>${d.n}</h2>${why}${more('Details',facts(d))}${l('View breed','breed-'+i,'s')}${b(S.fav.includes(i)?'Saved':'Save',`S.fav.includes(${i})?S.fav.splice(S.fav.indexOf(${i}),1):S.fav.push(${i});save();draw()`,'s')}${b('Compare',`S.cmp=[...new Set([...S.cmp,${i}])].slice(-3);done('Added to compare','compare')`,'s')}`).replace('class="c"','class="c breed-card"');
 function results(){const a=T.a,time=(a[4]??1)+1,act=(a[3]??1)+1,bud=[4000,7000,1e5][a[8]??1];
 const r=BR.map((d,i)=>{let s=0,w=[];const t=(ok,pt,y,n)=>{s+=ok?pt:-pt;w.push(ok?y:n)};t(d.e<=Math.min(time,act),3,'fits your activity and time','needs more exercise');t(d.cost<=bud,3,'within budget','may exceed budget');if(a[6]<3)t(d.sz=='SML'[a[6]],4,'your preferred size','a different size');if(a[0]==0||a[1]==0||a[2]==0)t(d.sz!='L',2,'manageable in your space','large for your space');if(a[5]==0||a[10]==0)t(d.g<3&&(a[10]!=0||d.g==1),2,'easier grooming','more grooming');if(!a[9])t(!/Rott|Husky|Dob|Dane|German/.test(d.n),3,'reasonable for a first dog','challenging for a first dog');if(a[7]%2)t(!/Rott|Dob/.test(d.n),2,'often chosen by families','needs extra care around children');return[d,i,s,w]}).sort((p,q)=>q[2]-p[2]).slice(0,3);
 return`<h1>Your breed matches</h1>${note('A guide, not a guarantee. Every dog is different.')}${r.map(([d,i,,w])=>bcard(d,i,`<p>${w.join(', ')}.</p>`)).join('')}${b('Retake quiz',"T.step=0;T.a=[];draw()",'s')}${l('Browse categories','discover','s')}${l('Continue to dashboard','home')}`}
@@ -346,4 +346,16 @@ for(const k of['id','scan']){const f=V[k];V[k]=a=>P()?f(a):V.kci()}
 const d1=draw;draw=()=>{d1();const h=location.hash.slice(1);if(h&&!/^(home|welcome)$/.test(h))$('m').insertAdjacentHTML('afterbegin',b('Back','history.back()','s back'));loadPetoraBreedImages()};draw();
 </script>
 <style>.chip{display:block;margin:8px 0;padding:12px 16px}.wide{width:100%;margin:6px 0}.note{font-size:14px;border-left:4px solid #E4A098;padding-left:12px}.alert{border-color:#C93D3D}progress{width:100%;height:8px;accent-color:#174F43;margin-bottom:16px}summary{cursor:pointer;font-weight:800;min-height:32px}.map{width:100%;border-radius:20px}.pic{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #E4A098}.poster{text-align:center;border:3px solid #C93D3D}.tiles small{display:block;font-weight:400}.tiles .btn{text-align:left}.row{display:flex;overflow-x:auto;margin:8px 0}.row button{flex:none}.back{min-height:40px;padding:4px 16px}</style>
+
+<style>
+/* Petora breed-card motion and subtle running-dog background */
+.breed-card{transform-origin:center;animation:breed-card-in .55s cubic-bezier(.2,.7,.2,1) both;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.breed-card:hover{transform:translateY(-5px);box-shadow:0 12px 26px #20232116;border-color:#E4A098}
+.breed-card .petora-photo{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+.breed-card:hover .petora-photo{transform:scale(1.035);filter:saturate(1.06)}
+@keyframes breed-card-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+body::after{content:"🐕　🐕　🐕";position:fixed;z-index:-1;pointer-events:none;left:-32%;top:32vh;white-space:nowrap;font-size:clamp(18px,3vw,27px);letter-spacing:8px;opacity:.13;filter:grayscale(.25);animation:petora-dog-parade 34s linear infinite}
+@keyframes petora-dog-parade{from{transform:translateX(0)}to{transform:translateX(150vw)}}
+@media(prefers-reduced-motion:reduce){.breed-card,.breed-card .petora-photo,body::after{animation:none!important;transition:none!important}}
+</style>
 </body></html>
