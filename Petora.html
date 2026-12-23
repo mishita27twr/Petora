@@ -192,6 +192,11 @@ function loadPetoraBreedImages(){document.querySelectorAll('img[data-petora-bree
 const BR='Golden Retriever,L,3,2,7000,10–12 yrs,Friendly family dog. Sheds a lot.;Labrador Retriever,L,3,1,6500,10–12 yrs,Sociable and trainable. Gains weight easily.;German Shepherd,L,3,2,7500,9–13 yrs,Smart and protective. Needs training and socialising.;Beagle,M,3,1,4500,12–15 yrs,Curious and vocal. Follows its nose.;Rottweiler,L,2,1,8000,8–10 yrs,Strong guardian. Best with experienced owners.;Doberman,L,3,1,7000,10–12 yrs,Alert and active. Ask about heart screening.;Siberian Husky,L,3,3,8000,12–14 yrs,Very active. Struggles in Indian heat.;Pomeranian,S,2,3,3500,12–16 yrs,Lively small companion. Can bark often.;Shih Tzu,S,1,3,4000,10–16 yrs,Gentle indoor dog. Daily coat care.;Dachshund,S,2,1,3500,12–16 yrs,Bold hound. Protect its back.;Great Dane,L,2,1,11000,7–10 yrs,Gentle giant. Needs space and budget.;Indian Pariah Dog,M,2,1,2500,13–15 yrs,Hardy native dog suited to Indian climate. Often up for adoption.'.split(';').map(r=>{const[n,sz,e,g,cost,life,note]=r.split(',');return{n,sz,e:+e,g:+g,cost:+cost,life,note}});
 let S={mode:'',hi:0,pet:0,pets:[{name:'Dollar',breed:'Golden Retriever',sex:'Male',dob:'2023-08-20',wt:29.5,allergy:'',chip:'',rec:[['Vaccination','Rabies (sample)','2026-03-10']]}],rem:[['Deworming','2026-12-28',0],['Annual vaccination','2027-03-10',0]],appt:[],orders:[],list:[],cmp:[]};
 try{S=JSON.parse(localStorage.petora)||S}catch(e){}
+if(!Array.isArray(S.pets))S.pets=[];
+if(!Array.isArray(S.rem))S.rem=[];
+if(!Number.isFinite(Number(S.pet)))S.pet=0;
+S.pet=S.pets.length?Math.max(0,Math.min(Number(S.pet)||0,S.pets.length-1)):0;
+if(S.mode==='own'&&!S.pets.length)S.mode='';
 S.providers=Array.isArray(S.providers)?S.providers:[];
 let T={},F='';
 const save=()=>{try{localStorage.petora=JSON.stringify(S)}catch(e){}},$=i=>document.getElementById(i),v=i=>$(i).value.trim();
