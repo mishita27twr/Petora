@@ -357,5 +357,33 @@ const d1=draw;draw=()=>{d1();const h=location.hash.slice(1);if(h&&!/^(home|welco
 body::after{content:"🐕　🐕　🐕";position:fixed;z-index:-1;pointer-events:none;left:-32%;top:32vh;white-space:nowrap;font-size:clamp(18px,3vw,27px);letter-spacing:8px;opacity:.13;filter:grayscale(.25);animation:petora-dog-parade 34s linear infinite}
 @keyframes petora-dog-parade{from{transform:translateX(0)}to{transform:translateX(150vw)}}
 @media(prefers-reduced-motion:reduce){.breed-card,.breed-card .petora-photo,body::after{animation:none!important;transition:none!important}}
+
+/* Gentle paw prints walking across each breed card */
+.breed-card{position:relative;overflow:hidden}
+.breed-card>*{position:relative;z-index:1}
+.breed-card::after{
+ content:"🐾　🐾　🐾";
+ position:absolute;
+ z-index:0;
+ left:-42%;
+ bottom:8px;
+ white-space:nowrap;
+ font-size:19px;
+ letter-spacing:7px;
+ opacity:.16;
+ pointer-events:none;
+ animation:breed-paw-walk 9s linear infinite;
+}
+@keyframes breed-paw-walk{
+ 0%{transform:translateX(0) translateY(0);opacity:0}
+ 12%{opacity:.16}
+ 50%{transform:translateX(115%) translateY(-5px)}
+ 88%{opacity:.16}
+ 100%{transform:translateX(230%) translateY(0);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .breed-card::after{animation:none!important;opacity:.12}
+}
+
 </style>
 </body></html>
