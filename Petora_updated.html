@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petora</title>
+<meta name="claude:search" content="Petora is a prototype pet health passport app for dog owners and future owners. Explore breeds, take a matching quiz, keep records and reminders, and try simulated vet booking, pharmacy and tracking. Warm ivory and green mobile layout.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F3;--alt:#F6F1E9;--ink:#202321;--g:#174F43;--sage:#DCE8DE;--peach:#E4A098;--apr:#F8DFD2;--red:#C93D3D;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#202321;--alt:#202321;--ink:#FBF8F3;--sage:#174F43;--apr:#202321;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#202321;--alt:#202321;--ink:#FBF8F3;--sage:#174F43;--apr:#202321;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px 16px 96px}h1{font-size:28px;line-height:1.2;margin:8px 0 16px}h2{font-size:18px;margin:24px 0 8px}
+.c{background:var(--alt);border:1px solid var(--sage);border-radius:16px;padding:16px;margin:8px 0}.pass{background:#174F43;color:#FBF8F3;border-bottom:8px solid #E4A098}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.grid .c{margin:0}
+button,.btn,input,select{font:inherit;min-height:48px;border-radius:12px;padding:8px 16px}
+button,.btn{display:inline-block;background:#174F43;color:#FBF8F3;border:1px solid #174F43;cursor:pointer;margin:4px 4px 4px 0;text-decoration:none}
+.s{background:var(--sage);color:var(--ink);border-color:var(--sage)}.red{background:#C93D3D;border-color:#C93D3D;color:#FBF8F3}
+input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--g);margin:4px 0 8px}input[type=checkbox]{width:24px;min-height:24px;vertical-align:middle}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--sage);padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{flex:1;text-align:center;padding:16px 0;color:var(--ink);text-decoration:none;font-size:14px}nav a[aria-current]{font-weight:800;box-shadow:inset 0 4px #E4A098}
+nav[hidden]{display:none}.logo{display:block;width:100%;max-width:300px;margin:auto;color:var(--ink)}
+#sp{position:fixed;inset:0;z-index:20;background:#FBF8F3;color:#202321;display:flex;justify-content:center;transition:opacity .4s}
+#sp .f{position:relative;width:100%;max-width:390px;height:100%;max-height:844px;margin:auto;overflow:hidden;text-align:center}
+#sp .top{position:absolute;top:24%;left:24px;right:24px}#sp .logo{color:#202321}
+#sp .tag{margin:16px 0;font-size:16px;animation:in .8s 1.2s both}#sp .word{animation:in .9s both}
+#sp .paw{transform-box:fill-box;transform-origin:center;animation:paw .5s .7s both}#sp .paw+.paw{animation-delay:.95s}
+.pup{position:absolute;bottom:0;left:8%;width:84%;height:42%;animation:up 1.5s .5s cubic-bezier(.2,.7,.2,1) both}
+img.pup{object-fit:contain;object-position:bottom}div.pup{background:#F8DFD2;border-radius:200px 200px 0 0;display:grid;place-content:center;font-size:14px}
+@keyframes in{from{opacity:0}}@keyframes paw{from{opacity:0;transform:scale(.6)}}@keyframes up{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){#sp *{animation:none!important}}
+
+body{-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:-220px 0 0;z-index:-1;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='220' fill='%23E4A098'%3E%3Cg transform='translate(20 30) rotate(-18)'%3E%3Ccircle cx='9' cy='12' r='3'/%3E%3Ccircle cx='16' cy='7' r='3'/%3E%3Ccircle cx='24' cy='9' r='3'/%3E%3Ccircle cx='28' cy='16' r='3'/%3E%3Cpath d='M17 13c5 0 10 9 6 11-3 1-4-1-6-1s-3 2-6 1c-4-2 1-11 6-11z'/%3E%3C/g%3E%3Cg transform='translate(105 135) rotate(20)'%3E%3Ccircle cx='9' cy='12' r='3'/%3E%3Ccircle cx='16' cy='7' r='3'/%3E%3Ccircle cx='24' cy='9' r='3'/%3E%3Ccircle cx='28' cy='16' r='3'/%3E%3Cpath d='M17 13c5 0 10 9 6 11-3 1-4-1-6-1s-3 2-6 1c-4-2 1-11 6-11z'/%3E%3C/g%3E%3C/svg%3E");animation:drift 60s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translateY(220px)}}
+main{padding:24px 24px 112px}
+h1{font-size:clamp(28px,7vw,36px);font-weight:800;letter-spacing:-.02em;text-wrap:balance;margin:8px 0 24px}
+h2{font-size:20px;letter-spacing:-.01em;margin:32px 0 12px}
+.c{border-radius:20px;padding:20px;margin:12px 0}.c p{margin:8px 0}
+.grid{gap:12px}.grid .c{display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .2s,border-color .2s}
+.grid .c:hover{transform:translateY(-2px);border-color:var(--peach)}.grid .c[hidden]{display:none}
+button,.btn{border-radius:14px;font-weight:600;padding:12px 20px;margin:4px 8px 4px 0;transition:transform .12s}
+button:active,.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+input,select{border-color:var(--sage);border-width:2px;border-radius:14px;margin:8px 0 16px}label{font-weight:600}
+input[type=checkbox]{accent-color:#174F43;margin:0 8px 0 0}
+.pass{position:relative;overflow:hidden;border:0;border-bottom:8px solid #E4A098;border-radius:24px;padding:24px;line-height:1.8}
+.pass h2{margin:0 0 4px;font-size:28px}
+.pass::after{content:"";position:absolute;right:-24px;top:-16px;width:180px;height:180px;opacity:.18;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='220' fill='%23E4A098'%3E%3Cg transform='translate(20 30) rotate(-18)'%3E%3Ccircle cx='9' cy='12' r='3'/%3E%3Ccircle cx='16' cy='7' r='3'/%3E%3Ccircle cx='24' cy='9' r='3'/%3E%3Ccircle cx='28' cy='16' r='3'/%3E%3Cpath d='M17 13c5 0 10 9 6 11-3 1-4-1-6-1s-3 2-6 1c-4-2 1-11 6-11z'/%3E%3C/g%3E%3Cg transform='translate(105 135) rotate(20)'%3E%3Ccircle cx='9' cy='12' r='3'/%3E%3Ccircle cx='16' cy='7' r='3'/%3E%3Ccircle cx='24' cy='9' r='3'/%3E%3Ccircle cx='28' cy='16' r='3'/%3E%3Cpath d='M17 13c5 0 10 9 6 11-3 1-4-1-6-1s-3 2-6 1c-4-2 1-11 6-11z'/%3E%3C/g%3E%3C/svg%3E")}
+.pass>*{position:relative;z-index:1}.pass .btn{margin-top:12px;background:#FBF8F3;border-color:#FBF8F3;color:#174F43}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles .btn{margin:0;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;border-radius:20px;background:var(--alt);color:var(--ink);border:1px solid var(--sage)}
+.tiles .red{background:#C93D3D;color:#FBF8F3;border-color:#C93D3D}
+.tiles i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sage)}.tiles .red i{background:#FBF8F3;color:#C93D3D}
+.tiles .btn:last-child:nth-child(odd){grid-column:1/-1}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.choice{padding:24px;border-radius:24px}.choice button{width:100%;margin:0;min-height:56px}
+nav{max-width:720px;margin:auto;border:1px solid var(--sage);border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden}
+nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;font-size:12px}
+nav a[aria-current]{box-shadow:none}nav a[aria-current] svg{background:var(--sage);border-radius:12px;width:48px;padding:2px 12px}nav a svg.ic{width:48px;padding:0 12px}
+main.enter{animation:enter .35s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* Petora image gallery styling – larger, clearer image cards */
+.petora-photo{
+  display:block;
+  width:100%;
+  height:220px;
+  min-height:220px;
+  flex:0 0 220px;
+  object-fit:cover;
+  object-position:center 42%;
+  border-radius:16px;
+  background:#DCE8DE;
+  margin:0 0 14px;
+}
+.petora-photo.detail{
+  height:320px;
+  min-height:320px;
+  flex-basis:320px;
+  border-radius:22px;
+  margin:12px 0 18px;
+  object-position:center 38%;
+}
+.petora-photo.product{
+  height:190px;
+  min-height:190px;
+  flex-basis:190px;
+  object-fit:contain;
+  padding:12px;
+  background:#F6F1E9;
+}
+.photo-fallback{
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:220px;
+  flex:0 0 220px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#DCE8DE,#F8DFD2);
+  color:#174F43;
+  font-weight:800;
+  margin:0 0 14px;
+}
+/* Keep images from shrinking inside flex-based cards. */
+.c>.petora-photo,.c>.photo-fallback{align-self:stretch;max-width:100%}
+@media(max-width:480px){
+  main{padding-left:16px;padding-right:16px}
+  .petora-photo{height:205px;min-height:205px;flex-basis:205px}
+  .petora-photo.detail{height:270px;min-height:270px;flex-basis:270px}
+  .petora-photo.product{height:180px;min-height:180px;flex-basis:180px}
+  .photo-fallback{min-height:205px;flex-basis:205px}
+}
+@media(min-width:700px){
+  .petora-photo{height:240px;min-height:240px;flex-basis:240px}
+  .petora-photo.detail{height:360px;min-height:360px;flex-basis:360px}
+}
+
+/* Refined photo cards: narrower cards and fully visible photographs. */
+main .c:has(> .petora-photo),
+main .c:has(> .photo-fallback){
+  width:min(100%, 540px);
+  margin:14px auto;
+  padding:16px;
+  overflow:hidden;
+}
+.petora-photo{
+  width:100%;
+  height:250px;
+  min-height:250px;
+  flex:0 0 250px;
+  object-fit:contain;
+  object-position:center;
+  background:#F6F1E9;
+  border-radius:14px;
+  padding:6px;
+}
+.petora-photo.detail{
+  height:340px;
+  min-height:340px;
+  flex-basis:340px;
+  object-fit:contain;
+  background:#F6F1E9;
+  padding:8px;
+}
+.petora-photo.product{
+  height:210px;
+  min-height:210px;
+  flex-basis:210px;
+  object-fit:contain;
+  padding:14px;
+  background:#F6F1E9;
+}
+.photo-fallback{
+  width:100%;
+  max-width:100%;
+  min-height:250px;
+  flex:0 0 250px;
+}
+@media(max-width:480px){
+  main .c:has(> .petora-photo),
+  main .c:has(> .photo-fallback){width:100%;padding:14px}
+  .petora-photo{height:225px;min-height:225px;flex-basis:225px}
+  .petora-photo.detail{height:285px;min-height:285px;flex-basis:285px}
+  .petora-photo.product{height:190px;min-height:190px;flex-basis:190px}
+  .photo-fallback{min-height:225px;flex-basis:225px}
+}
+@media(prefers-reduced-motion:no-preference){
+  main .c:has(> .petora-photo){transition:transform .2s ease, box-shadow .2s ease}
+  main .c:has(> .petora-photo):hover{transform:translateY(-2px);box-shadow:0 8px 22px #20232112}
+}
+
+</style></head><body><main id="m"></main><nav id="n"></nav>
+<script>
+
+const PETORA_IMAGES={
+ clinicPublic:'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1000&q=85',
+ clinicPrivate:'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1000&q=85',
+ pharmacyPublic:'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=85',
+ pharmacyPrivate:'https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1000&q=85',
+ shampoo:'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=85',
+ tick:'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=85',
+ cone:'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=85',
+ supplement:'https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8?auto=format&fit=crop&w=900&q=85',
+ medicine:'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=85'
+};
+const BREED_API={'Golden Retriever':'retriever/golden','Labrador Retriever':'labrador','German Shepherd':'germanshepherd','Beagle':'beagle','Rottweiler':'rottweiler','Doberman':'doberman','Siberian Husky':'husky','Pomeranian':'pomeranian','Shih Tzu':'shihtzu','Dachshund':'dachshund','Great Dane':'dane/great'};
+function petoraImg(src,alt,kind=''){return `<img class="petora-photo ${kind}" src="${src}" alt="${x(alt)}" loading="lazy" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('div'),{className:'photo-fallback',textContent:'Image unavailable'}))">`}
+const BREED_FIXED={'German Shepherd':'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/German-shepherd-4040871920.jpg/960px-German-shepherd-4040871920.jpg','Indian Pariah Dog':'https://upload.wikimedia.org/wikipedia/commons/b/b9/Pariah_Dog.jpg'};
+function breedImg(name,kind=''){const fixed=BREED_FIXED[name];if(fixed)return petoraImg(fixed,name+' dog',kind);return `<img class="petora-photo ${kind}" data-petora-breed="${BREED_API[name]||''}" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85" alt="${x(name)} dog" loading="lazy">`}
+function loadPetoraBreedImages(){document.querySelectorAll('img[data-petora-breed]').forEach(async im=>{if(im.dataset.loaded)return;im.dataset.loaded='1';const slug=im.dataset.petoraBreed;if(!slug)return;try{const r=await fetch('https://dog.ceo/api/breed/'+slug+'/images/random');const j=await r.json();if(j.status==='success'&&im.isConnected)im.src=j.message}catch(e){/* keep the fallback dog photo */}})}
+
+const BR='Golden Retriever,L,3,2,7000,10–12 yrs,Friendly family dog. Sheds a lot.;Labrador Retriever,L,3,1,6500,10–12 yrs,Sociable and trainable. Gains weight easily.;German Shepherd,L,3,2,7500,9–13 yrs,Smart and protective. Needs training and socialising.;Beagle,M,3,1,4500,12–15 yrs,Curious and vocal. Follows its nose.;Rottweiler,L,2,1,8000,8–10 yrs,Strong guardian. Best with experienced owners.;Doberman,L,3,1,7000,10–12 yrs,Alert and active. Ask about heart screening.;Siberian Husky,L,3,3,8000,12–14 yrs,Very active. Struggles in Indian heat.;Pomeranian,S,2,3,3500,12–16 yrs,Lively small companion. Can bark often.;Shih Tzu,S,1,3,4000,10–16 yrs,Gentle indoor dog. Daily coat care.;Dachshund,S,2,1,3500,12–16 yrs,Bold hound. Protect its back.;Great Dane,L,2,1,11000,7–10 yrs,Gentle giant. Needs space and budget.;Indian Pariah Dog,M,2,1,2500,13–15 yrs,Hardy native dog suited to Indian climate. Often up for adoption.'.split(';').map(r=>{const[n,sz,e,g,cost,life,note]=r.split(',');return{n,sz,e:+e,g:+g,cost:+cost,life,note}});
+let S={mode:'',hi:0,pet:0,pets:[{name:'Dollar',breed:'Golden Retriever',sex:'Male',dob:'2023-08-20',wt:29.5,allergy:'',chip:'',rec:[['Vaccination','Rabies (sample)','2026-03-10']]}],rem:[['Deworming','2026-12-28',0],['Annual vaccination','2027-03-10',0]],appt:[],orders:[],list:[],cmp:[]};
+try{S=JSON.parse(localStorage.petora)||S}catch(e){}
+let T={},F='';
+const save=()=>{try{localStorage.petora=JSON.stringify(S)}catch(e){}},$=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const x=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const b=(t,a,c='')=>`<button class="${c}" onclick="${a}">${t}</button>`,l=(t,h,c='')=>`<a class="btn ${c}" href="#${h}">${t}</a>`,card=h=>`<div class="c">${h}</div>`;
+const inp=(i,label,val='',type='text')=>`<label>${label}<input id="${i}" type="${type}" value="${x(val)}"></label>`,sel=(i,label,o)=>`<label>${label}<select id="${i}">${o.map(t=>`<option>${t}</option>`).join('')}</select></label>`;
+const P=()=>S.pets[S.pet],go=h=>{location.hash===('#'+h)?draw():location.hash=h};
+function done(msg,h){save();F=msg;go(h)}
+const V={
+home(){if(!S.mode)return`${logo()}<p style="text-align:center">A Digital Health Passport for Every Pet.</p><h2>Where are you in your pet parenting journey?</h2>${card(b('I already have a dog',"S.mode='own';done('','home')")+'<p>Manage health, records and daily needs.</p>')}${card(b("I’m planning to get a dog","S.mode='plan';done('','discover')",'s')+'<p>Find the right companion and prepare.</p>')}`;
+const p=P();return S.mode=='plan'?`<h1>${S.hi?'आपका नया साथी':'Get ready for your dog'}</h1>${l('Take the matching quiz','quiz')}${l('Browse breeds','discover','s')}${l('Preparation checklist','learn','s')}${l('I have a dog now','pet','s')}`:
+`<h1>${S.hi?'नमस्ते':'Hello'}. How’s ${x(p.name)} doing?</h1><div class="c pass"><h2>${x(p.name)}</h2><p>${x(p.breed)}, ${x(p.wt)} kg<br>Petora ID PT-IN-00482${S.pet+1} (sample)</p>${l('Open health passport','health','s')}</div>
+<h2>Upcoming care</h2>${rems()}<h2>Quick services</h2>${l('Find a vet','services')}${l('Check symptoms','symptom','s')}${l('Pharmacy','shop','s')}${l('Track my pet','track','s')}${l('Emergency','sos','red')}`},
+discover(){return`<h1>${S.hi?'नस्लें खोजें':'Discover breeds'}</h1>${l('Matching quiz','quiz')}${l(`Compare (${S.cmp.length})`,'compare','s')}${l('Care guides','learn','s')}<input aria-label="Search breeds" placeholder="Search breeds" oninput="document.querySelectorAll('[data-n]').forEach(e=>e.hidden=!e.dataset.n.includes(this.value.toLowerCase()))">
+<select aria-label="Category" onchange="T.cat=this.value;draw()">${['All','Small','Large','Low grooming','Active'].map(c=>`<option ${T.cat==c?'selected':''}>${c}</option>`).join('')}</select><div class="grid">${BR.map((d,i)=>[d,i]).filter(([d])=>({Small:d.sz=='S',Large:d.sz=='L','Low grooming':d.g==1,Active:d.e==3}[T.cat]??true)).map(([d,i])=>`<div class="c" data-n="${d.n.toLowerCase()}"><b>${d.n}</b><br>${l('View','breed-'+i,'s')}</div>`).join('')}</div>`},
+breed(i){const d=BR[i]||BR[0];return`<h1>${d.n}</h1>${card(`<p>${d.note}</p>Size: ${{S:'Small',M:'Medium',L:'Large'}[d.sz]}<br>Life span: ${d.life}<br>Energy: ${d.e}/3<br>Grooming: ${d.g}/3<br>Rough monthly cost: ₹${d.cost} (illustrative)`)}<p>Individual dogs differ. Ask a vet about vaccines and breed health.</p>${b('Add to compare',`S.cmp=[...new Set([...S.cmp,${+i}])].slice(-3);done('Added','compare')`)}`},
+compare(){return`<h1>Compare breeds</h1>${S.cmp.length?`<div class="grid">${S.cmp.map(i=>{const d=BR[i];return card(`<b>${d.n}</b><br>Size ${d.sz}<br>Energy ${d.e}/3<br>Grooming ${d.g}/3<br>₹${d.cost}/month<br>${d.life}`)}).join('')}</div>${b('Clear',"S.cmp=[];done('','compare')",'s')}`:'<p>Add up to three breeds from their pages.</p>'}${l('Back to breeds','discover','s')}`},
+quiz(){return`<h1>Find your match</h1>${sel('qh','Home',['Apartment','House or farmhouse'])}${sel('qt','Daily time for exercise',['30 minutes','1 hour','2+ hours'])}${sel('qb','Monthly budget',['Up to ₹4000','Up to ₹7000','Above ₹7000'])}${sel('qg','Grooming you can manage',['Low','Moderate','High'])}${sel('qx','Owned a dog before?',['No','Yes'])}${b('Show matches','quiz()')}${T.q||''}`},
+learn(){return`<h1>Before you bring a dog home</h1>${[['Vaccination','Ask a vet for a schedule and keep every record.'],['Deworming and parasites','Follow vet-advised deworming, tick and flea care.'],['Daily care','Feed for age and weight, brush teeth, groom, train kindly.'],['Emergencies','Save a nearby 24-hour clinic and set money aside.']].map(a=>card(`<b>${a[0]}</b><br>${a[1]}`)).join('')}<h2>Checklist</h2>${['Food and water bowls','Bedding','Collar and ID tag','Grooming supplies','Safe space','Vet visit booked','Documents folder','Emergency fund','Training plan'].map((t,i)=>`<label class="c" style="display:block"><input type="checkbox" ${S.list[i]?'checked':''} onchange="S.list[${i}]=this.checked;save()"> ${t}</label>`).join('')}`},
+health(){const p=P();return`<h1>${S.hi?'स्वास्थ्य पासपोर्ट':'Health passport'}</h1><div class="c pass"><b>${x(p.name)}</b><br>${x(p.breed)}, ${x(p.sex)}, born ${x(p.dob)}<br>${x(p.wt)} kg<br>Allergies: ${x(p.allergy||'none recorded')}<br>Microchip: ${x(p.chip||'not added')}</div>${l('Scan a document','scan')}${l('Symptom check','symptom','s')}${l('Edit profile','pet-edit','s')}
+<h2>Records</h2>${p.rec.map(r=>card(`<b>${x(r[0])}</b>: ${x(r[1])}<br>${x(r[2])}`)).join('')||'<p>No records yet. Scan a document to add one.</p>'}<h2>Reminders</h2>${rems()}${inp('rt','New reminder')}${inp('rd','Date','','date')}${b('Add reminder',"v('rt')&&v('rd')?(S.rem.push([v('rt'),v('rd'),0]),done('Reminder added','health')):toast('Enter a name and date')")}
+<h2>Share with a vet</h2>${sel('sh','Access lasts',['15 minutes','1 hour','24 hours'])}${b('Create share code',"T.code='DEMO-'+Math.floor(1000+Math.random()*9000)+', '+v('sh');draw()",'s')}${T.code?card(`Simulated code: <b>${T.code}</b><br>No records are sent.<br>${b('Revoke',"T.code='';draw()",'s')}`):''}`},
+scan(){return`<h1>Scan a document</h1><p>Simulation: the text below is sample data, not read from your photo.</p>${b('Use sample vaccination card','T.scan=1;draw()')}${T.scan?card(sel('st','Type',['Vaccination','Deworming','Prescription','Report'])+inp('sn','Name','DHPPi booster (sample)')+inp('sd','Date (please verify)','2026-11-02','date')+b('Confirm and save',"v('sn')&&v('sd')?(P().rec.push([v('st'),v('sn'),v('sd')]),T.scan=0,done('Saved to passport','health')):toast('Name and date are needed')")):''}`},
+symptom(){return`<h1>Symptom guidance</h1><p>Not a diagnosis. These prototype rules have not been checked by a vet.</p>${sel('sy','Main problem',['Vomiting','Diarrhoea','Loss of appetite','Scratching or skin','Difficulty walking','Injury','Breathing difficulty','Unusual behaviour'])}<label class="c" style="display:block"><input type="checkbox" id="rf"> Any of these: blood, collapse, seizure, swollen belly, possible poison, severe pain or injury, trouble breathing</label>${sel('du','How long or how often?',['Once, just now','Repeatedly or over a day'])}${sel('dr','Drinking water normally?',['Yes','No'])}${b('Check urgency','triage()')}${T.tri||''}`},
+sos(){return`<h1>Emergency</h1><a class="btn red" target="_blank" rel="noopener" href="https://www.google.com/maps/search/emergency+veterinary+hospital+near+me">Find an emergency vet near me</a>${card('<b>While you get help</b><br>Call the clinic before leaving. Move your dog gently; a hurt dog may bite. Press a clean cloth on bleeding. For poisoning, take the packet and do not make your dog vomit unless a vet tells you to.')}${inp('ec','Your vet’s phone number',S.tel||'','tel')}${b('Save number',"S.tel=v('ec');done('Saved','sos')",'s')}${S.tel?`<a class="btn red" href="tel:${x(S.tel.replace(/[^\d+]/g,''))}">Call my vet</a>`:''}`},
+services(){return`<h1>${S.hi?'सेवाएँ':'Services'}</h1>${l('Pharmacy','shop','s')}${l('Pet ID and registration','id','s')}${l('GPS tracking','track','s')}${l('Emergency','sos','red')}<h2>Vets</h2><p>Sample listings, not real clinics.</p>${[['Sample Government Veterinary Hospital','Government, walk-in and booking demo'],['Sample Paw Clinic','Private, ₹500 consultation'],['Sample Home Vet','Home visits, ₹900']].map(c=>card(`<b>${c[0]}</b><br>${c[1]}<br>${b('Book',`T.clinic='${c[0]}';go('book')`)}`)).join('')}`},
+book(){return`<h1>Book a visit</h1><p>${T.clinic||'Sample Paw Clinic'} (simulated)</p>${sel('bs','Service',['Consultation','Vaccination','Health certificate','Microchipping'])}${inp('bd','Date','','date')}${sel('bt','Time',['10:00','12:00','16:00'])}${inp('bn','What’s happening?')}<label><input type="checkbox"> Attach passport (demo)</label><br>${b('Confirm booking',"v('bd')>='2026-12-23'?(S.appt.push(P().name+': '+v('bs')+', '+v('bd')+' '+v('bt')),S.rem.push(['Vet visit',v('bd'),0]),done('Demo booking saved','profile')):toast('Choose today or a later date')")}`},
+shop(){return`<h1>Pharmacy</h1><p>Demo only. Nothing is charged or delivered.</p>${[['Grooming brush',250],['Dog shampoo',400],['Prescribed medicine refill',600]].map((m,i)=>card(`<b>${m[0]}</b>, ₹${m[1]}<br>${i==2?'<label>Prescription photo<input type="file" id="rx" accept="image/*"></label>':''}${b('Place demo order',`${i==2?"if(!v('rx'))return toast('Add a prescription first');":''}S.orders.push('${m[0]}: awaiting ${i==2?'verification':'dispatch'} (demo)');done('Demo order placed','profile')`)}`)).join('')}`},
+id(){const p=P();return`<h1>Pet ID</h1><div class="c pass"><h2>${x(p.name)}</h2>${x(p.breed)}, ${x(p.sex)}<br>PT-IN-00482${S.pet+1}<br>Microchip: ${x(p.chip||'not added')}</div><p>An app-issued identity, not a government document.</p>${card('<b>Kennel Club of India</b><br>Check eligibility, pedigree documents and forms with KCI directly.')}${card('<b>Municipal registration</b><br>Rules differ by city. Ask your municipal body about documents, fees and renewal.')}${l('Edit microchip number','pet-edit')}`},
+track(){return`<h1>Smart collar</h1><p>Simulated map and device.</p>${T.col?`<svg viewBox="0 0 300 160" width="100%" role="img" aria-label="Simulated map"><rect width="300" height="160" fill="#DCE8DE"/><circle cx="130" cy="80" r="55" fill="none" stroke="#174F43" stroke-dasharray="6"/><circle cx="${T.out?250:145}" cy="70" r="9" fill="${T.out?'#C93D3D':'#174F43'}"/></svg>${card(`Battery 78%. ${T.out?'<b>Alert: outside the safe zone.</b>':'Inside the safe zone.'}`)}${b(T.out?'Return home':'Simulate leaving zone','T.out=!T.out;draw()')}${b(T.lost?'Mark as found':'Start Lost Pet Mode','T.lost=!T.lost;draw()','red')}${T.lost?card(`<h2>Missing: ${x(P().name)}</h2>${x(P().breed)}. Last seen near home (sample).`):''}`:b('Connect demo collar','T.col=1;draw()')}`},
+pet(edit){const p=edit?P():{};return`<h1>${edit?'Edit':'Add'} dog profile</h1>${inp('pn','Name',p.name)}${inp('pb','Breed',p.breed)}${sel('ps','Gender',p.sex=='Female'?['Female','Male']:['Male','Female'])}${inp('pd','Date of birth',p.dob,'date')}${inp('pw','Weight (kg)',p.wt,'number')}${inp('pa','Allergies and conditions',p.allergy)}${inp('pc','Microchip number',p.chip)}${b('Save profile',`savePet(${!!edit})`)}`},
+profile(){return`<h1>${S.hi?'प्रोफ़ाइल':'Profile'}</h1><h2>My dogs</h2>${S.pets.map((p,i)=>b(x(p.name),`S.pet=${i};done('Switched','home')`,i==S.pet?'':'s')).join('')}${l('Add a dog','pet','s')}<h2>Appointments</h2>${S.appt.map(a=>card(x(a))).join('')||'<p>None yet.</p>'}<h2>Orders</h2>${S.orders.map(a=>card(x(a))).join('')||'<p>None yet.</p>'}<h2>Settings</h2>${b(S.hi?'English':'हिन्दी (partial)',"S.hi^=1;done('','profile')",'s')}${b('Change journey',"S.mode='';done('','home')",'s')}${l('Vet view','vet','s')}<p>Privacy: entries stay in this browser. Photos are not uploaded.</p>${b('Erase my data',"T.wipe=1;draw()",'s')}${T.wipe?b('Yes, erase everything',"delete localStorage.petora;location.hash='';location.reload()",'red'):''}`},
+vet(){return`<h1>Vet view (preview)</h1><p>Shows your demo bookings only.</p>${S.appt.map(a=>card(x(a))).join('')||card('No bookings yet. Book a visit from Services.')}`}};
+function rems(){return S.rem.map((r,i)=>card(`<label><input type="checkbox" ${r[2]?'checked':''} onchange="S.rem[${i}][2]=this.checked;done('','${location.hash.slice(1)||'home'}')"> <b>${x(r[0])}</b>, ${x(r[1])}${r[2]?' (done)':r[1]<'2026-12-23'?' (overdue)':''}</label>`)).join('')}
+function quiz(){const flat=v('qh')=='Apartment',t=$('qt').selectedIndex+1,bud=[4000,7000,99999][$('qb').selectedIndex],g=$('qg').selectedIndex+1,first=v('qx')=='No';
+const r=BR.map((d,i)=>[d,i,(d.e<=t?3:0)+(d.cost<=bud?3:0)+(d.g<=g?2:0)+(flat&&d.sz=='L'?-2:1)+(first&&/Rott|Husky|Dob|Dane|German/.test(d.n)?-3:0)]).sort((a,c)=>c[2]-a[2]).slice(0,3);
+T.q=r.map(([d,i])=>card(`<b>${d.n}</b><br>${d.e<=t?'Fits your time':'Needs more time than you chose'}; ${d.cost<=bud?'within budget':'over budget'}; ${d.g<=g?'grooming is manageable':'needs more grooming'}${flat&&d.sz=='L'?'; large for an apartment':''}.<br>${d.note}<br>${l('View','breed-'+i,'s')}`)).join('');draw()}
+function triage(){const hi=$('rf').checked||v('sy')=='Breathing difficulty',mid=v('du')[0]=='R'||v('dr')=='No'||/Injury|walking/.test(v('sy'));
+T.tri=card(hi?`<b>High urgency.</b> Get veterinary help now.<br>${l('Emergency help','sos','red')}`:mid?`<b>Moderate urgency.</b> Arrange a vet visit today.<br>${l('Find a vet','services')}`:'<b>Low urgency.</b> Watch closely. If it continues, worsens or worries you, call a vet.');draw()}
+function savePet(edit){if(!v('pn')||!v('pb'))return toast('Name and breed are needed');const p={name:v('pn'),breed:v('pb'),sex:v('ps'),dob:v('pd'),wt:v('pw'),allergy:v('pa'),chip:v('pc'),rec:edit?P().rec:[]};if(edit)S.pets[S.pet]=p;else S.pet=S.pets.push(p)-1;S.mode='own';done('Profile saved','health')}
+function toast(t){$('t')?.remove();$('m').insertAdjacentHTML('beforeend',`<p id="t" role="status" class="c" style="position:fixed;bottom:80px;left:16px;right:16px"><b>${t}</b></p>`);setTimeout(()=>$('t')?.remove(),2500)}
+function draw(){const[k,a]=(location.hash.slice(1)||'home').split('-');$('m').innerHTML=(V[k]||V.home)(a);$('n').hidden=k=='welcome';
+const H=['होम','खोजें','स्वास्थ्य','सेवाएँ','प्रोफ़ाइल'];$('n').innerHTML=['Home','Discover','Health','Services','Profile'].map((t,i)=>`<a href="#${t.toLowerCase()}" ${t.toLowerCase()==k?'aria-current="page"':''}>${S.hi?H[i]:t}</a>`).join('');if(F){toast(F);F=''}}
+// Add a puppy photo here as a data: URI (transparent cut-out works best)
+const PUPPY='';
+function paw(x,y,r){return`<g class="paw"><path transform="translate(${x} ${y}) rotate(${r})" d="M0 0C8 0 15 11 9 15C5 17 3 13 0 13S-5 17-9 15C-15 11-8 0 0 0ZM-18-6a4 6 -30 1 0 8 0a4 6 -30 1 0-8 0M-9-12a4 6 0 1 0 8 0a4 6 0 1 0-8 0M2-12a4 6 0 1 0 8 0a4 6 0 1 0-8 0M11-6a4 6 30 1 0 8 0a4 6 30 1 0-8 0" fill="#E4A098"/></g>`}
+function logo(){return`<svg class="logo" viewBox="0 0 300 130" role="img" aria-label="Petora">${paw(128,30,-14)}${paw(175,22,14)}<text class="word" x="150" y="112" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="72" letter-spacing="-2" fill="currentColor">Petora</text></svg>`}
+function splash(){document.body.insertAdjacentHTML('beforeend',`<div id="sp"><div class="f"><div class="top">${logo()}<p class="tag">A Digital Health Passport for Every Pet.</p></div>${PUPPY?`<img class="pup" src="${PUPPY}" alt="Puppy looking up at the Petora logo">`:'<svg class="pup" viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustrated puppy looking up"><path d="M58 300C58 224 95 180 150 180S242 224 242 300Z" fill="#E4A098"/><path d="M104 300C104 238 124 200 150 200S196 238 196 300Z" fill="#F8DFD2"/><g transform="rotate(-6 150 130)"><ellipse cx="150" cy="118" rx="82" ry="77" fill="#E4A098"/><g fill="#E4A098" stroke="#202321" stroke-opacity=".15" stroke-width="3"><path d="M92 58C48 52 24 122 40 170C54 198 88 172 96 128C100 100 106 72 92 58Z"/><path d="M208 58C252 52 276 122 260 170C246 198 212 172 204 128C200 100 194 72 208 58Z"/></g><path d="M150 62C136 100 100 128 102 156C106 198 194 198 198 156C200 128 164 100 150 62Z" fill="#F8DFD2"/><g fill="#202321"><ellipse cx="116" cy="112" rx="13" ry="15"/><ellipse cx="184" cy="112" rx="13" ry="15"/><path d="M132 139C132 128 168 128 168 139C168 148 156 156 150 156S132 148 132 139Z"/></g><g fill="#FBF8F3"><circle cx="120" cy="105" r="5"/><circle cx="188" cy="105" r="5"/><circle cx="112" cy="119" r="2"/><circle cx="180" cy="119" r="2"/><ellipse cx="143" cy="136" rx="7" ry="3"/></g><path d="M140 170C138 194 162 194 160 170Z" fill="#E4A098"/><path d="M150 156V167C142 179 128 176 124 166M150 167C158 179 172 176 176 166" fill="none" stroke="#202321" stroke-width="3" stroke-linecap="round"/></g><path d="M100 190Q150 224 202 184" fill="none" stroke="#174F43" stroke-width="13" stroke-linecap="round"/><circle cx="151" cy="218" r="11" fill="#DCE8DE" stroke="#174F43" stroke-width="3"/><g fill="#F8DFD2" stroke="#E4A098" stroke-width="4"><ellipse cx="103" cy="288" rx="32" ry="22"/><ellipse cx="197" cy="288" rx="32" ry="22"/><path d="M93 298v-12M113 298v-12M187 298v-12M207 298v-12" stroke-linecap="round"/></g></svg>'}</div></div>`);
+setTimeout(()=>{location.hash='welcome';$('sp').style.opacity=0;setTimeout(()=>$('sp').remove(),400)},3400)}
+V.welcome=()=>{const m=S.mode;S.mode='';const h=V.home();S.mode=m;return h};
+onhashchange=()=>{draw();scrollTo(0,0)};draw();splash();
+
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const NI={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',discover:'M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l4 4',health:'M12 20S4 15 4 9a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z',services:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',profile:'M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c2-7 14-7 16 0',symptom:'M3 12h4l3-7 4 14 3-7h4',shop:'M6 8h12l1 12H5zM9 8a3 3 0 016 0',track:'M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zm0-14v4',sos:'M12 4v16M4 12h16'};
+let last;
+function enhance(){const m=$('m'),h=location.hash;
+document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',ic(NI[a.hash.slice(1)])));
+const q=[...m.querySelectorAll('h2')].find(e=>e.textContent=='Quick services');
+if(q){const g=document.createElement('div');g.className='tiles';while(q.nextElementSibling?.matches('a.btn'))g.append(q.nextElementSibling);q.after(g);
+g.querySelectorAll('a').forEach(a=>{a.classList.remove('s');a.insertAdjacentHTML('afterbegin','<i>'+ic(NI[a.hash.slice(1)])+'</i>')})}
+m.querySelectorAll('.c>button:first-child').forEach(b=>b.parentNode.classList.add('choice'));
+if(h!==last){last=h;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}}
+const base=draw;draw=()=>{base();enhance()};enhance();
+</script><script>
+if(!S.v2){if(!S.mode){S.pets=[];S.rem=[]}S.v2=1}
+S.fav??=[];S.cart??={};S.saved??=[];S.zones??=[];S.log??=[];S.pet=Math.min(S.pet,Math.max(0,S.pets.length-1));
+const chips=(o)=>o.map((t,i)=>`<label class="c chip"><input type="checkbox" name="k" value="${t}"> ${t}</label>`).join(''),
+picked=()=>[...document.querySelectorAll('[name=k]:checked')].map(e=>e.value),
+bar=(n,m)=>`<progress value="${n}" max="${m}">Step ${n} of ${m}</progress>`,
+note=t=>`<p class="note">${t}</p>`,
+more=(t,h)=>`<details class="c"><summary>${t}</summary>${h}</details>`,
+dog=()=>S.pets[S.pet]?.name||'your dog',
+logit=t=>{S.log.unshift(t);S.log.length=Math.min(S.log.length,5)},
+tile=(h,i,t,d,c='')=>`<a class="btn ${c}" href="#${h}"><i>${ic(NI[i])}</i><span>${t}<small>${d}</small></span></a>`,
+map=(dots,r)=>`<svg class="map" viewBox="0 0 300 160" role="img" aria-label="Sample map"><rect width="300" height="160" fill="#DCE8DE"/><path d="M0 50L300 90M80 0L120 160M220 0L190 160" stroke="#FBF8F3" stroke-width="8"/>${r?`<circle cx="130" cy="80" r="${r}" fill="none" stroke="#174F43" stroke-dasharray="6"/>`:''}${dots.map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="9" fill="${d[2]||'#174F43'}" stroke="#FBF8F3" stroke-width="3"/>`).join('')}</svg>`,
+maps=q=>`<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(q+' near me')}">Search real places in Google Maps</a>`;
+window.start=m=>{S.mode=m;save();go(m=='own'?'kci':'quiz')};
+V.home=()=>{if(!S.mode)return`${logo()}<h1>Welcome to Petora! Tell us about your furry friend.</h1>${[['plan','I want to own a dog','Get help choosing the right breed.'],['own','I already have a dog','Manage your dog’s health and records.']].map(o=>card(`<button onclick="start('${o[0]}')">${o[1]}</button><p>${o[2]}</p>`)).join('')}`;
+const p=P(),own=S.mode=='own'&&p;return`<h1>${own?`Hello. How’s ${x(p.name)} doing?`:'Your future best friend starts here'}</h1>${own?`<div class="c pass"><h2>${x(p.name)}</h2>${x(p.breed)}<br>${l('Open health passport','health','s')}</div>`:`<div class="c pass">Find a breed that fits your life.<br>${l('Take the quiz','quiz','s')}</div>`}
+<div class="tiles">${tile('clinic','services','Find Clinic Near Me','Book a visit')}${tile('pharma','shop','Pharmacy','Care products')}${tile('price','discover','Dog Price in My Area','Buy or adopt')}${tile('track','track','Find My Dog','Collar and lost mode')}</div>
+${own?`<h2>Upcoming care</h2>${rems()||note('Add vaccination and deworming reminders in the passport.')}`:`<h2>Get ready</h2>${l('Care guides and checklist','learn','s')}`}<h2>Recent activity</h2>${S.log.map(t=>card(x(t))).join('')||note('Nothing yet.')}${l('My pets and profile','profile','s')}${l('Emergency help','sos','red')}`};
+V.kci=()=>`<h1>Let’s find your dog’s identity.</h1>${note('Demo lookup only. Petora is not connected to KCI. Try DEMO-KCI-001.')}${inp('kid','KCI registration ID')}${b('Submit','lookup()')}${l('No KCI ID? Register manually','pet','s')}`;
+window.lookup=()=>{const id=v('kid').toUpperCase();if(!id)return toast('Enter an ID');if(id!='DEMO-KCI-001')return toast('No demo match. Register manually.');let i=S.pets.findIndex(p=>p.kci==id);if(i<0)i=S.pets.push({name:'Dollar',breed:'Golden Retriever',sex:'Male',dob:'2023-08-20',wt:29.5,kci:id,owner:'Sample owner',demo:1,rec:[['Vaccination','Rabies (sample)','2026-03-10','2027-03-10']]})-1;S.pet=i;done('Sample record loaded (not verified)','health')};
+const PF=[['name','Name'],['breed','Breed'],['dob','Date of birth','date'],['wt','Weight (kg)','number'],['kci','KCI ID (optional)'],['owner','Owner name and phone'],['allergy','Allergies and conditions'],['chip','Microchip number'],['blood','Bloodline and pedigree'],['breeding','Breeding history']];
+V.pet=e=>{const p=e&&P()||{};return`<h1>${e?'Edit':'Register your'} dog</h1>${PF.map(f=>inp('f_'+f[0],f[1],p[f[0]],f[2])).join('')}${sel('ps','Gender',p.sex=='Female'?['Female','Male']:['Male','Female'])}<label>Photo<input type="file" id="ph" accept="image/*"></label>${b('Save profile',`savePet(${!!e})`)}`};
+window.savePet=e=>{if(!v('f_name')||!v('f_breed'))return toast('Name and breed are needed');const p=e?P():{rec:[]};PF.forEach(f=>p[f[0]]=v('f_'+f[0]));p.sex=v('ps');const end=()=>{if(!e)S.pet=S.pets.push(p)-1;S.mode='own';done('Profile saved','health')},f=$('ph').files[0];if(!f)return end();const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,240,240);p.img=c.toDataURL('image/jpeg',.7);end()};im.onerror=end;im.src=URL.createObjectURL(f)};
+const pic=p=>p.img?`<img class="pic" src="${p.img}" alt="${x(p.name)}">`:'';
+V.health=()=>{const p=P();if(!p)return V.kci();return`<h1>Health passport</h1><div class="c pass">${pic(p)}<h2>${x(p.name)}</h2>${p.demo?'Sample data, not a verified record<br>':'Owner-entered<br>'}${PF.slice(1).map(f=>`${f[1].replace(' (optional)','')}: ${x(p[f[0]]||'Not provided')}`).join('<br>')}<br>Gender: ${x(p.sex)}</div>${l('Edit details','pet-edit','s')}${l('Scan a document','scan','s')}
+<h2>Medical records</h2>${p.rec.map(r=>card(`<b>${x(r[0])}</b>: ${x(r[1])}<br>${x(r[2])}${r[3]?`, next due ${x(r[3])}`:''}`)).join('')||note('No records yet.')}
+${more('Add a record',sel('rk','Type',['Vaccination','Deworming','Illness','Vet visit','Prescription','Certificate','Report'])+inp('rn','Details')+inp('rd2','Date','','date')+inp('rx2','Next due (if known)','','date')+'<label>Attach file (only its name is kept)<input type="file" id="rf2"></label>'+b('Save record','addRec()'))}
+<h2>Reminders</h2>${rems()}${more('Add a reminder',sel('rt','Type',['Vaccination','Deworming','Check-up','Grooming','Medication'])+inp('rd','Date','','date')+b('Add reminder',"v('rd')?(S.rem.push([v('rt'),v('rd'),0]),done('Reminder added','health')):toast('Choose a date')"))}${l('Continue to dashboard','home')}`};
+window.addRec=()=>{if(!v('rn')||!v('rd2'))return toast('Details and date are needed');const f=$('rf2').files[0];P().rec.push([v('rk'),v('rn')+(f?` (file: ${f.name})`:''),v('rd2'),v('rx2')]);if(v('rx2'))S.rem.push([v('rk'),v('rx2'),0]);logit('Record added for '+dog());done('Record saved','health')};
+const Q=[['Where do you live?','Apartment','Independent house','Other'],['How large is your living space?','Small','Medium','Large'],['Do you have outdoor space?','No','Yes'],['How active are you?','Low','Moderate','High'],['Daily time with your dog?','30 minutes','1 hour','2+ hours'],['Maintenance preference?','Low','High is fine'],['Preferred size?','Small','Medium','Large','Any'],['Children or other pets?','Neither','Children','Other pets','Both'],['Monthly budget?','Up to ₹4000','Up to ₹7000','Above ₹7000'],['Experience with dogs?','None','Some'],['Coat and grooming?','Short, easy coat','Some brushing','Any coat']];
+V.quiz=()=>{T.a??=[];const n=T.step||0;if(n>=Q.length)return results();const q=Q[n];return`<h1>${q[0]}</h1>${bar(n+1,Q.length)}${q.slice(1).map((o,i)=>b(o,`T.a[${n}]=${i};T.step=${n+1};draw()`,T.a[n]===i?'wide':'s wide')).join('')}${n?b('Previous question',`T.step=${n-1};draw()`,'s'):''}${l('Skip to all breeds','discover','s')}`};
+const INFO='Scotland|25–34 kg|hips, elbows, weight;Canada|25–36 kg|hips, obesity;Germany|22–40 kg|hips, spine;England|9–11 kg|ears, weight;Germany|35–60 kg|joints, heart;Germany|27–45 kg|heart;Siberia|16–27 kg|eyes, heat stress;Europe|1.4–3.5 kg|teeth, kneecaps;China (Tibetan roots)|4–7 kg|breathing, eyes;Germany|7–15 kg|back discs;Germany|45–90 kg|bloat, heart;India|15–30 kg|ticks, skin'.split(';').map(s=>s.split('|'));
+const lvl=['','Low','Moderate','High'],
+facts=d=>`Size: ${{S:'Small',M:'Medium',L:'Large'}[d.sz]}<br>Temperament: ${d.note}<br>Energy and exercise: ${lvl[d.e]}<br>Grooming: ${lvl[d.g]}<br>Life span: ${d.life}<br>Home: ${d.sz=='L'?'best with more space':'can suit apartments'}<br>Children and pets: needs supervision and socialising<br>About ₹${d.cost} a month (estimate)`,
+bcard=(d,i,why='')=>card(`${breedImg(d.n)}<h2>${d.n}</h2>${why}${more('Details',facts(d))}${l('View breed','breed-'+i,'s')}${b(S.fav.includes(i)?'Saved':'Save',`S.fav.includes(${i})?S.fav.splice(S.fav.indexOf(${i}),1):S.fav.push(${i});save();draw()`,'s')}${b('Compare',`S.cmp=[...new Set([...S.cmp,${i}])].slice(-3);done('Added to compare','compare')`,'s')}`);
+function results(){const a=T.a,time=(a[4]??1)+1,act=(a[3]??1)+1,bud=[4000,7000,1e5][a[8]??1];
+const r=BR.map((d,i)=>{let s=0,w=[];const t=(ok,pt,y,n)=>{s+=ok?pt:-pt;w.push(ok?y:n)};t(d.e<=Math.min(time,act),3,'fits your activity and time','needs more exercise');t(d.cost<=bud,3,'within budget','may exceed budget');if(a[6]<3)t(d.sz=='SML'[a[6]],4,'your preferred size','a different size');if(a[0]==0||a[1]==0||a[2]==0)t(d.sz!='L',2,'manageable in your space','large for your space');if(a[5]==0||a[10]==0)t(d.g<3&&(a[10]!=0||d.g==1),2,'easier grooming','more grooming');if(!a[9])t(!/Rott|Husky|Dob|Dane|German/.test(d.n),3,'reasonable for a first dog','challenging for a first dog');if(a[7]%2)t(!/Rott|Dob/.test(d.n),2,'often chosen by families','needs extra care around children');return[d,i,s,w]}).sort((p,q)=>q[2]-p[2]).slice(0,3);
+return`<h1>Your breed matches</h1>${note('A guide, not a guarantee. Every dog is different.')}${r.map(([d,i,,w])=>bcard(d,i,`<p>${w.join(', ')}.</p>`)).join('')}${b('Retake quiz',"T.step=0;T.a=[];draw()",'s')}${l('Browse categories','discover','s')}${l('Continue to dashboard','home')}`}
+const CAT={All:d=>1,Small:d=>d.sz=='S',Medium:d=>d.sz=='M',Large:d=>d.sz=='L','Low maintenance':d=>d.g==1,'Family friendly':d=>/Retriever|Beagle|Shih|Pariah/.test(d.n),'Apartment friendly':d=>d.sz!='L'&&d.e<3,'Active and athletic':d=>d.e==3};
+V.discover=()=>`<h1>Discover breeds</h1>${l('Matching quiz','quiz')}${l('Care guides','learn','s')}<div class="row">${Object.keys(CAT).map(c=>b(c,`T.cat='${c}';draw()`,(T.cat||'All')==c?'':'s')).join('')}</div>${BR.map((d,i)=>CAT[T.cat||'All'](d)?bcard(d,i):'').join('')}`;
+V.breed=i=>{i=+i||0;const d=BR[i],f=INFO[i];return`<h1>${d.n}</h1>${breedImg(d.n,'detail')}${card(facts(d)+`<br>Origin: ${f[0]}<br>Typical weight: ${f[1]}<br>Watch for: ${f[2]}`)}${note('General information, not veterinary advice. Confirm every timing with a vet.')}
+${more('Puppy vaccination and boosters','<p>6–8 weeks: first core combination dose.<br>Every 3–4 weeks to about 16 weeks: further doses.<br>From about 12 weeks: rabies.<br>About 1 year, then as your vet advises: boosters.</p>')}${more('Deworming and prevention','<p>Young puppies are usually dewormed every few weeks, then less often as adults. Your vet chooses product, dose and timing. Add tick and flea care, dental care and a yearly check-up.</p>')}${more('KCI registration, pedigree and documents','<p>Eligibility usually depends on the parents’ registration and pedigree. Expect to need litter or parent details, breeder information and owner identity. Check current rules with the Kennel Club of India; not every dog is eligible.</p>')}
+${l('Explore Dogs Near Me','price')}${b('Save breed',`S.fav=[...new Set([...S.fav,${i}])];done('Saved','breed-${i}')`,'s')}${b('Compare',`S.cmp=[...new Set([...S.cmp,${i}])].slice(-3);done('Added','compare')`,'s')}`};
+V.clinic=s=>{if(!s)return`<h1>How can we help your dog today?</h1>${bar(1,4)}${chips(['Vomiting','Diarrhoea','Loss of appetite','Fever','Skin problems','Excessive itching','Limping or difficulty walking','Eye or ear problems','Coughing or breathing problems','Injury','Routine health check-up','Vaccination','Other'])}${inp('cd','Anything else?')}<p class="note alert">Breathing difficulty, collapse, severe bleeding or poisoning? Don’t wait for an appointment.</p>${l('Get emergency help','sos','red')}${b('Continue','concern()')}`;
+if(s=='type')return`<h1>Which type of veterinary clinic would you prefer?</h1>${bar(2,4)}${[['pub','Public Veterinary Clinic','Government hospitals and dispensaries'],['pri','Private Veterinary Clinic','Private hospitals, clinics and practitioners']].map(o=>card(`${b(o[1],`T.type='${o[0]}';go('clinic-list')`)}<p>${o[2]}</p>`)).join('')}`;
+const pub=T.type=='pub',C=pub?[['Sample Government Veterinary Hospital','2.1 km','9:00–16:00'],['Sample Veterinary Dispensary','4.8 km','9:00–13:00']]:[['Sample Paw Clinic','1.4 km','10:00–20:00'],['Sample Companion Vet','3.6 km','9:00–18:00']];
+return`<h1>${pub?'Public':'Private'} clinics</h1>${bar(3,4)}${note('Sample listings. Not real clinics or availability.')}${map([[110,60],[200,100]])}${C.map(c=>card(`${petoraImg(pub?PETORA_IMAGES.clinicPublic:PETORA_IMAGES.clinicPrivate,c[0])}<b>${c[0]}</b><br>${pub?'Public':'Private'}, ${c[1]}, ${c[2]}<br>Sample address. Phone: not provided<br>Consultation, vaccination, health checks<br>${b('Select and book',`T.clinic='${c[0]}';go('book')`)}`)).join('')}${maps((pub?'government':'private')+' veterinary clinic')}`};
+window.concern=()=>{T.why=[...picked(),v('cd')].filter(Boolean).join(', ');if(!T.why)return toast('Choose or describe a concern');if(/breathing|collapse|bleed|poison|seizure/i.test(T.why)){toast('This may be urgent. Seek care now.');go('sos')}else go('clinic-type')};
+V.book=()=>`<h1>Book an appointment</h1>${bar(4,4)}${card(`<b>${T.clinic||'Sample Paw Clinic'}</b><br>Pet: ${x(dog())}`)}${inp('bn','Reason for visit',T.why)}${inp('bd','Date','','date')}${sel('bt','Sample time slot',['10:00','12:00','16:00'])}${inp('bo','Your name and phone')}${b('Confirm appointment','bookIt()')}`;
+window.bookIt=()=>{if(!v('bn')||!v('bo')||v('bd')<'2026-12-23')return toast('Add reason, contact and a future date');T.sum=`${T.clinic||'Sample Paw Clinic'}, ${v('bd')} ${v('bt')}, ${dog()}: ${v('bn')}`;S.appt.push(T.sum);S.rem.push(['Vet visit',v('bd'),0]);logit('Prototype booking: '+T.sum);done('Saved','booked')};
+V.booked=()=>`<h1>Appointment summary</h1>${card(x(T.sum||S.appt.at(-1)||'No booking yet'))}${note('Prototype booking. No clinic has been contacted.')}${l('Back to dashboard','home')}`;
+const PR=[['Gentle dog shampoo',400,'Skin irritation|Itching|General healthcare','Cleansing a healthy coat'],['Tick comb',250,'Fleas and ticks|General healthcare','Finding and removing ticks'],['Recovery cone',350,'Wound care|Skin irritation|Itching','Stops licking a sore area'],['Nutritional supplement',600,'Nutritional supplements|Digestive problems','Ask a vet if your dog needs one'],['Prescription dewormer',300,'Deworming','Vet-selected parasite treatment',1],['Prescription medicine refill',600,'Vomiting|Diarrhoea|Digestive problems|Other|Wound care','Only as your vet prescribed',1]];
+V.pharma=s=>{if(!s)return`<h1>What does your dog need help with?</h1>${chips(['Skin irritation','Itching','Digestive problems','Vomiting','Diarrhoea','Fleas and ticks','Deworming','Nutritional supplements','Wound care','General healthcare','Other'])}${inp('pi','More information')}${note('Petora does not diagnose or prescribe. Ask a vet before treating symptoms. Blood, collapse or poisoning needs emergency care.')}${b('Continue',"T.need=picked();T.need.length?go('pharma-type'):toast('Choose at least one')")}${l('Emergency','sos','red')}`;
+if(s=='type')return`<h1>Where would you like to purchase pet healthcare products?</h1>${b('Public Pharmacy',"T.ph='Public';go('pharma-list')",'wide')}${b('Private Pharmacy',"T.ph='Private';go('pharma-list')",'wide s')}`;
+if(s=='list')return`<h1>${T.ph||'Private'} pharmacies</h1>${note('Sample listings. Availability is not verified.')}${(T.ph=='Public'?['Sample Government Veterinary Dispensary']:['Sample Pet Pharmacy','Sample Vet Medicine Store']).map((n,i)=>card(`${petoraImg(T.ph=='Public'?PETORA_IMAGES.pharmacyPublic:PETORA_IMAGES.pharmacyPrivate,n)}<b>${n}</b><br>${T.ph||'Private'}, ${2+i} km, hours not confirmed<br>Sample address. Phone: not provided<br>${b('Select',`T.shop='${n}';go('pharma-items')`)}`)).join('')}${maps('veterinary pharmacy')}`;
+const productImages=[PETORA_IMAGES.shampoo,PETORA_IMAGES.tick,PETORA_IMAGES.cone,PETORA_IMAGES.supplement,PETORA_IMAGES.medicine,PETORA_IMAGES.medicine];return`<h1>Products</h1>${note('Educational samples. Follow the product label and your vet. Prices are illustrative.')}${PR.map((p,i)=>(T.need||[]).length&&!T.need.some(n=>p[2].split('|').includes(n))?'':card(`${petoraImg(productImages[i],p[0],'product')}<b>${p[0]}</b>, ₹${p[1]}<br>${p[4]?'Prescription required':'No prescription'}${more('Details',p[3]+'. Sample stock.')}${p[4]?'<label>Prescription photo<input type="file" id="rx'+i+'" accept="image/*"></label>':''}${b('Add to cart',`addCart(${i})`)}`)).join('')}${l('View cart','cart','s')}${l('Ask a vet first','clinic','s')}`};
+window.addCart=i=>{if(PR[i][4]&&!$('rx'+i).value)return toast('Add a prescription first');S.cart[i]=(S.cart[i]||0)+1;save();toast('Added to cart')};
+window.qty=(i,n)=>{S.cart[i]+=n;if(S.cart[i]<1)delete S.cart[i];save();draw()};
+V.cart=()=>{const it=Object.entries(S.cart);return`<h1>Your cart</h1>${it.map(([i,n])=>card(`<b>${PR[i][0]}</b><br>${n} × ₹${PR[i][1]}<br>${b('−',`qty(${i},-1)`,'s')}${b('+',`qty(${i},1)`,'s')}${b('Remove',`qty(${i},-99)`,'s')}`)).join('')||note('Your cart is empty.')}${it.length?`<h2>Total ₹${it.reduce((a,[i,n])=>a+n*PR[i][1],0)}</h2>${inp('dn','Name and phone')}${inp('da','Delivery address')}${b('Place simulated order',"v('dn')&&v('da')?order():toast('Add delivery details')")}`:''}${l('Back to pharmacy','pharma','s')}`};
+window.order=()=>{const n=Object.values(S.cart).reduce((a,c)=>a+c,0),o=`DEMO-${Date.now()%10000}: ${n} item(s) from ${T.shop||'sample pharmacy'}`;S.orders.push(o);S.cart={};T.o=o;logit('Simulated order '+o);done('Saved','ordered')};
+V.ordered=()=>`<h1>Order confirmation</h1>${card(x(T.o||S.orders.at(-1)||'No order'))}${note('Simulated. No payment taken and nothing dispatched. Prescriptions would need verification.')}${l('Back to dashboard','home')}`;
+const DG=[['buy','Bruno','Labrador Retriever','L','Puppy','Male','Ghaziabad',18000],['buy','Misty','Shih Tzu','S','Puppy','Female','Delhi',22000],['buy','Rex','German Shepherd','L','Adult','Male','Noida',15000],['adopt','Laddoo','Indian Pariah Dog','M','Puppy','Female','Ghaziabad',0],['adopt','Sheru','Mixed breed','M','Adult','Male','Delhi',0],['adopt','Coco','Beagle','M','Adult','Female','Noida',0]];
+V.price=m=>{m=m||'';if(!m)return`<h1>Dog price in my area</h1>${card(`${l('Adopt a Dog','price-adopt')}<p>Meet dogs from shelters and rescues.</p>`)}${card(`${l('Buy a Dog','price-buy')}<p>Explore breeder and seller listings responsibly.</p>`)}`;
+T.f??={};const F2=T.f,opt=(k,label,idx)=>`<label>${label}<select onchange="T.f.${k}=this.value;draw()">${['Any',...new Set(DG.filter(d=>d[0]==m).map(d=>d[idx]))].map(o=>`<option ${F2[k]==o?'selected':''}>${o}</option>`).join('')}</select></label>`,ok=(k,val)=>!F2[k]||F2[k]=='Any'||F2[k]==val;
+const list=DG.map((d,i)=>[d,i]).filter(([d])=>d[0]==m&&ok('b',d[2])&&ok('s',d[3])&&ok('a',d[4])&&ok('g',d[5])&&ok('o',d[6])&&(!F2.max||d[7]<=F2.max));
+return`<h1>${m=='buy'?'Buy a dog':'Adopt a dog'}</h1>${l(m=='buy'?'Switch to adopt':'Switch to buy','price-'+(m=='buy'?'adopt':'buy'),'s')}${note('Sample listings only. None of these dogs is real or available.')}${more('Filters',opt('b','Breed',2)+opt('s','Size',3)+opt('a','Age',4)+opt('g','Gender',5)+opt('o','Location',6)+(m=='buy'?`<label>Maximum price<input type="number" value="${F2.max||''}" onchange="T.f.max=+this.value;draw()"></label>`:'')+b('Clear',"T.f={};draw()",'s'))}${list.map(([d,i])=>card(`${breedImg(d[2])}<b>${d[1]}</b>, ${d[2]}<br>${d[4]}, ${d[5]}, ${d[6]}<br>${m=='buy'?`₹${d[7]} (sample), seller: Sample Breeder`:'Sample Rescue, open for enquiry'}<br>${l('View profile','dog-'+i,'s')}`)).join('')||note('No match. Clear the filters.')}`};
+V.dog=i=>{const d=DG[i]||DG[0],buy=d[0]=='buy';return`<h1>${d[1]}</h1>${breedImg(d[2],'detail')}${card(`${d[2]}, ${d[4]}, ${d[5]}, ${d[6]}<br>${buy?`Price ₹${d[7]} (sample)<br>Seller: Sample Breeder, not verified<br>KCI and pedigree: seller documents not verified`:'Sample Rescue<br>Story and temperament: friendly sample profile, settling in<br>Requirements: home check, ID and a care plan<br>Special care: ask the rescue'}<br>Vaccination and deworming: ask for records`)}${note(buy?'Meet the puppy with its mother, check records and living conditions, and never pay in advance to a stranger.':'Adoption gives a dog a second home.')}${b(S.saved.includes(d[1])?'Saved':'Save',`S.saved=[...new Set([...S.saved,'${d[1]}'])];done('Saved','dog-${i}')`,'s')}${buy?b('Compare',`T.dc=[...new Set([...(T.dc||[]),${+i}])].slice(-3);draw()`,'s'):''}${(T.dc||[]).length>1&&buy?card(T.dc.map(j=>`<b>${DG[j][1]}</b>: ${DG[j][2]}, ${DG[j][4]}, ₹${DG[j][7]}`).join('<br>')):''}<h2>${buy?'Contact seller':'Adoption enquiry'}</h2>${inp('en','Your name and phone')}${inp('em','Message')}${b(buy?'Request information':'Submit enquiry',`enquire(${+i},'enquiry')`)}${buy?'':b('Request a meeting',`enquire(${+i},'meeting request')`,'s')}`};
+window.enquire=(i,k)=>{if(!v('en'))return toast('Add your contact');logit(`Simulated ${k} for ${DG[i][1]}`);done('Simulated: nothing was sent','home')};
+V.track=()=>{const p=P();if(!p)return`<h1>Find My Dog</h1>${note('Add your dog first.')}${l('Add my dog','kci')}`;const c=S.col?.[S.pet];if(!c)return`<h1>Keep your best friend close, wherever they go.</h1>${inp('cid','Collar or device ID','PETORA-DEMO-1')}${note('Demo connection. No hardware is used.')}${b('Connect collar',"v('cid')?(S.col={...S.col,[S.pet]:{id:v('cid'),at:new Date().toLocaleString()}},done('Demo collar connected','track')):toast('Enter an ID')")}`;
+const lost=S.lost?.[S.pet];return`<h1>${x(p.name)}’s location</h1>${note('Simulated location, not real GPS.')}${map([[T.out?255:140,70,T.out?'#C93D3D':'']],S.zones.at(-1)?.[1]/5||50)}${card(`Collar ${x(c.id)}: connected, battery 78%<br>Updated ${x(c.at)}<br>${T.out?'<b>Alert: left the safe zone</b>':'Inside the safe zone'}`)}${b('Refresh',"S.col[S.pet].at=new Date().toLocaleString();done('Updated','track')",'s')}${b(T.out?'Simulate return':'Simulate leaving',"T.out=!T.out;draw();toast(T.out?'Alert: left safe zone':'Back in safe zone')",'s')}
+${more('Safe zones and alerts',sel('zn','Zone',['Home','Garden','Walking area'])+sel('zr','Radius (m)',['100','200','350'])+'<label><input type="checkbox" checked> Notify me (demo)</label><br>'+b('Create zone',"S.zones.push([v('zn'),+v('zr')]);done('Zone saved','track')")+S.zones.map(z=>`<p>${z[0]}, ${z[1]} m</p>`).join(''))}
+${lost?l('Open lost dog page','lost','red'):b('My Dog Is Missing',"S.lost={...S.lost,[S.pet]:{seen:'',at:new Date().toLocaleString()}};logit(dog()+' marked missing');done('Lost Dog Mode on','lost')",'red wide')}`};
+V.lost=()=>{const p=P(),m=S.lost?.[S.pet];if(!m)return V.track();return`<h1>Help find ${x(p.name)}</h1><div class="c poster"><h2>MISSING DOG</h2>${pic(p)}<b>${x(p.name)}</b><br>${x(p.breed)}, ${x(p.sex)}, born ${x(p.dob||'unknown')}<br>Last seen: ${x(m.seen||'simulated location')}<br>${x(m.at)}<br>Contact: ${x(m.tel||'not shared')}<br>${x(p.chip?'Microchipped':'')}</div>${inp('ls','Where was your dog last seen?',m.seen)}${inp('lt','Contact to show on poster',m.tel,'tel')}${b('Update poster',"Object.assign(S.lost[S.pet],{seen:v('ls'),tel:v('lt')});done('Poster updated','lost')")}${b('Share poster and location','share()','s')}${b('Notify emergency contacts',"toast('Simulated: nothing was sent')",'s')}${maps('animal shelter and veterinary clinic')}${b('I Found My Dog',"delete S.lost[S.pet];T.out=0;logit(dog()+' found');done('Found! Alerts stopped','track')",'wide')}`};
+window.share=()=>{const t=document.querySelector('.poster').innerText;navigator.clipboard?.writeText(t).then(()=>toast('Poster text copied. Paste to share.'),()=>toast('Copy not available here'))||toast('Copy not available here')};
+const prof=V.profile;V.profile=()=>prof()+`<h2>Saved</h2>${card('Breeds: '+(S.fav.map(i=>BR[i].n).join(', ')||'none')+'<br>Dogs: '+(S.saved.join(', ')||'none'))}<h2>Notifications</h2><label class="c chip"><input type="checkbox" ${S.quiet?'':'checked'} onchange="S.quiet=!this.checked;save()"> Care reminders</label>`;
+V.shop=()=>V.pharma();
+const srv=V.services;V.services=()=>`<h1>Services</h1><div class="tiles">${tile('clinic','services','Find Clinic Near Me','Book a visit')}${tile('pharma','shop','Pharmacy','Care products')}${tile('price','discover','Dog Price in My Area','Buy or adopt')}${tile('track','track','Find My Dog','Collar and lost mode')}</div>${l('Pet ID and registration','id','s')}${l('Emergency','sos','red')}`;
+for(const k of['id','scan']){const f=V[k];V[k]=a=>P()?f(a):V.kci()}
+const d1=draw;draw=()=>{d1();const h=location.hash.slice(1);if(h&&!/^(home|welcome)$/.test(h))$('m').insertAdjacentHTML('afterbegin',b('Back','history.back()','s back'));loadPetoraBreedImages()};draw();
+</script>
+<style>.chip{display:block;margin:8px 0;padding:12px 16px}.wide{width:100%;margin:6px 0}.note{font-size:14px;border-left:4px solid #E4A098;padding-left:12px}.alert{border-color:#C93D3D}progress{width:100%;height:8px;accent-color:#174F43;margin-bottom:16px}summary{cursor:pointer;font-weight:800;min-height:32px}.map{width:100%;border-radius:20px}.pic{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #E4A098}.poster{text-align:center;border:3px solid #C93D3D}.tiles small{display:block;font-weight:400}.tiles .btn{text-align:left}.row{display:flex;overflow-x:auto;margin:8px 0}.row button{flex:none}.back{min-height:40px;padding:4px 16px}</style>
+</body></html>
